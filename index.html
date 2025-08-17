@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="images/favicon-16x16.png"
+    />
+    <link rel="stylesheet" href="./style.css" />
+    <title>Boxing timer</title>
+  </head>
+  <body>
+    <section class="content container">
+      <div class="time" id="time"></div>
+      <div class="timer-boby">
+        <div class="title">
+          <h1 class="grand-title">Boxing timer</h1>
+        </div>
+        <button class="button settings" id="settings">⚙</button>
+        <div class="round-timer">
+          <div class="timer" id="timer">02:00</div>
+          <div class="rount-title">
+            <h2 class="round-timer__title">
+              <span class="round-timer__title_number">Round: </span>
+            </h2>
+          </div>
+          <div class="controls">
+            <button class="button start" id="startButton">START</button>
+            <button class="button pause" id="pauseButton">PAUSE</button>
+            <button class="button reset" id="resetButton">RESET</button>
+          </div>
+        </div>
+      </div>
+      <audio id="startSound" src="sound/gong-2.mp3"></audio>
+      <audio id="countdownSound" src="sound/hammer.mp3"></audio>
+    </section>
+    <script src="./app.js"></script>
+  </body>
+</html>
