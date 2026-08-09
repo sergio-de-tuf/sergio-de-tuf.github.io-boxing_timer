@@ -1,0 +1,19 @@
+{
+  "name": "Boxing Trainer",
+  "short_name": "Boxing",
+  "description": "Тренажер для бокса с таймером раундов",
+  "start_url": "/",
+  "display": "standalone",
+  "categories": ["sports", "fitness"],
+  "scope": "/",
+  "background_color": "#080017",
+  "theme_color": "#b62c61",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/images/favicon-16x16.png",
+      "sizes": "16x16",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+const CACHE_NAME = 'boxing-trainer-v1';
+const urlsToCache = [
+    '/',
+    '/index.html',
+    '/styles.css',
+    '/script.js',
+    '/sounds/start.mp3',
+    '/sounds/countdown.mp3',
+    '/images/favicon-16x16.png'
+];
+
+// Установка сервис-воркера и кэширование файлов
+self.addEventListener('install', function(event) {
+    event.waitUntil(
+        caches.open(CACHE_NAME)
+            .then(function(cache) {
+                console.log('Кэширование файлов');
+                return cache.addAll(urlsToCache);
+            })
+    );
+});
+
+// Активация сервис-воркера
+self.addEventListener('activate', function(event) {
+    event.waitUntil(
+        caches.keys().then(function(cacheNames) {
+            return Promise.all(
+                cacheNames.map(function(name) {
+                    if (name !== CACHE_NAME) {
+                        console.log('Удаление старого кэша:', name);
+                        return caches.delete(name);
+                    }
+                })
+            );
+        })
+    );
+});
+
+// Перехват запросов и обслуживание из кэша
+self.addEventListener('fetch', function(event) {
+    event.respondWith(
+        caches.match(event.request)
+            .then(function(response) {
+                // Возвращаем найденный ответ из кэша или делаем сетевой запрос
+                if (response) {
+                    return response;
+                }
+                
+                return fetch(event.request).then(
+                    function(response) {
+                        // Проверяем валидность ответа
+                        if(!response || response.status !== 200 || response.type !== 'basic') {
+                            return response;
+                        }
+
+                        // Клонируем ответ для помещения в кэш
+                        var responseToCache = response.clone();
+
+                        caches.open(CACHE_NAME)
+                            .then(function(cache) {
+                                cache.put(event.request, responseToCache);
+                            });
+
+                        return response;
+                    }
+                );
+            })
+    );
+});
